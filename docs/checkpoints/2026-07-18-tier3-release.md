@@ -13,7 +13,7 @@ list stays `docs/roadmap-remaining.md`.
    (authentic-TTY, discoverability, engineer-showpiece) merged by a judge
    into one build spec; specialist specs for choreography, scroll-driven
    migration, and polish. All four specs were committed to
-   `docs/design-specs/` *before* implementation (now decision D-017), so the
+   `docs/design-specs/` *before* implementation (now decision PF-017), so the
    design reasoning survives and deviations are auditable.
 2. **Serial implementation, atomic commits:** one distinct change per commit
    (26 commits `b134edc..f91dcd6`), `npm run verify` green before each,
@@ -33,7 +33,7 @@ edge highlight + film grain.
 
 ## Decisions made this session (with why)
 
-- **D-017 (new): feature work follows committed build specs.** The specs
+- **PF-017 (new): feature work follows committed build specs.** The specs
   caught what ad-hoc implementation would have missed (see the font finding
   below) and made the review's "deviations are findings" rule enforceable.
 - **Choreography uses animations, not @starting-style transitions:** the boot
@@ -52,7 +52,7 @@ edge highlight + film grain.
 - **Terminal is non-modal by design:** a serial session stays attached until
   detached; no focus trap, page scrolls behind, Tab walks out. Closed =
   `inert` + hidden + JS-only (absent without JS; static colophon renders).
-- **Terminal content truth (D-016 applied):** every output derives from
+- **Terminal content truth (PF-016 applied):** every output derives from
   `site.ts`; `uname` describes the *website*, not eOS (a site claiming to be
   the product it describes would blur the claimed-vs-verifiable line);
   i2cdetect shows 0x38/0x48 explicitly labeled as FIG. 02 bench parts.

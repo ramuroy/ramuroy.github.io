@@ -1,6 +1,6 @@
 # H2 — Full-size board images
 
-**Status:** approved by the owner 2026-09-08. Written before implementation per **D-017**.
+**Status:** approved by the owner 2026-09-08. Written before implementation per **PF-017**.
 
 ## 1. Why
 
@@ -10,7 +10,7 @@ that size — individual components in the render, and the four overlaid copper
 layers in the layout. Clicking to view full size is the obvious affordance, and
 without it the second image in particular is close to decorative.
 
-## 2. The progressive-enhancement shape (D-006)
+## 2. The progressive-enhancement shape (PF-006)
 
 This is the part that decides the design.
 

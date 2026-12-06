@@ -42,7 +42,7 @@ const showDot = (v: string) => v === "deployed" || v === "production";
               {p.images.map((img) => (
                 <figure class="board">
                   {/* A real link: without JS this opens the full-size asset.
-                      The script upgrades it to a dialog (spec H2, D-006). */}
+                      The script upgrades it to a dialog (spec H2, PF-006). */}
                   <a
                     class="board__zoom"
                     href={img.src}
@@ -176,7 +176,7 @@ const showDot = (v: string) => v === "deployed" || v === "production";
 
 <script>
   // Board images open full size. The markup is a working <a href> first, so
-  // this only ever upgrades behaviour that already exists (spec H2, D-006).
+  // this only ever upgrades behaviour that already exists (spec H2, PF-006).
   const dialog = document.getElementById("board-lightbox") as HTMLDialogElement | null;
   if (dialog && typeof dialog.showModal === "function") {
     const img = dialog.querySelector(".lightbox__img") as HTMLImageElement;

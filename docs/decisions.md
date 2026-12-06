@@ -1,11 +1,13 @@
 # Engineering decisions and rationale
 
+**IDs:** these decisions were D-NNN until 6 Dec 2026 and are PF-NNN now, with the same numbers. Commit messages before that date still say D-NNN.
+
 These records capture the decisions made during the 2026-07-13 hardening pass and
 the engagements that followed on the same branch. They are intentionally concise but
 durable: future changes should preserve the stated constraints or supersede a record
 explicitly.
 
-## D-001 — Keep hardening work isolated from `main`
+## PF-001 — Keep hardening work isolated from `main`
 
 **Status:** Accepted
 
@@ -29,7 +31,7 @@ attribution from the July audit documents, with no `src/` change, so the deploye
 page was unaffected. The rule is unchanged: `main` moves only on an explicit
 instruction naming that change. The hardening branch itself remains unmerged.
 
-## D-002 — Upgrade to Astro 7 and standardize on Node 22.12+
+## PF-002 — Upgrade to Astro 7 and standardize on Node 22.12+
 
 **Status:** Accepted
 
@@ -46,7 +48,7 @@ Astro release, and resolved the advisories reported during the upgrade install.
 **Consequences:** Contributors must select Node 22.12 or newer before installing or
 building. A final clean-install audit remains part of the release checklist.
 
-## D-003 — Make one command the release gate
+## PF-003 — Make one command the release gate
 
 **Status:** Accepted
 
@@ -56,7 +58,7 @@ diagnostics or assert properties of the generated output.
 **Decision:** Define `npm run verify` as the release gate and run the same command in
 CI before uploading the Pages artifact. It is now four steps —
 `check` → `check:fonts` → `build` → `check:build` — the font step having been added
-with D-004's subsetting to assert that the shipped subsets still carry the OpenType
+with PF-004's subsetting to assert that the shipped subsets still carry the OpenType
 features the stylesheets depend on.
 
 **Why:** Source correctness and build success do not prove that canonical metadata,
@@ -66,7 +68,7 @@ gate makes those expectations executable.
 **Consequences:** A missing required asset or generated-site invariant now blocks a
 deployment. Intentional output changes may require a corresponding validator update.
 
-## D-004 — Self-host the exact font subsets
+## PF-004 — Self-host the exact font subsets
 
 **Status:** Accepted
 
@@ -83,7 +85,7 @@ to restrict fonts to the same origin while retaining its established typography.
 are emitted for the current Latin content. New character sets must be added
 deliberately.
 
-## D-005 — Use a restrictive CSP without weakening scripts
+## PF-005 — Use a restrictive CSP without weakening scripts
 
 **Status:** Accepted
 
@@ -102,7 +104,7 @@ component API while materially reducing injection impact.
 added. The `style-src-attr` insertion carries a documented TypeScript suppression
 until Astro's directive type includes the CSP Level 3 name.
 
-## D-006 — Preserve content when JavaScript or browser APIs fail
+## PF-006 — Preserve content when JavaScript or browser APIs fail
 
 **Status:** Accepted
 
@@ -119,7 +121,7 @@ portfolio.
 **Consequences:** Future animations must follow the same fail-open pattern. Browser
 support differences can change animation, not content availability.
 
-## D-007 — Treat the boot sequence as an accessible enhancement
+## PF-007 — Treat the boot sequence as an accessible enhancement
 
 **Status:** Accepted
 
@@ -137,7 +139,7 @@ users, contradict its accessibility tree, or prevent access to the portfolio.
 **Consequences:** It appears once per session where storage is available, may repeat
 where storage is blocked, and is omitted for reduced-motion users.
 
-## D-008 — Render authored content as text, not injected HTML
+## PF-008 — Render authored content as text, not injected HTML
 
 **Status:** Accepted
 
@@ -154,7 +156,7 @@ feature requires arbitrary authored markup.
 **Consequences:** Rich text must be represented structurally rather than inserted as
 HTML. This is slightly more code and a substantially clearer security boundary.
 
-## D-009 — Keep content and aggregate values in one data model
+## PF-009 — Keep content and aggregate values in one data model
 
 **Status:** Accepted
 
@@ -171,7 +173,7 @@ for duplicated numbers or status strings.
 The GitHub repository count remains an externally observed fact and should be checked
 when repository visibility changes.
 
-## D-010 — Curate projects with an explicit flag
+## PF-010 — Curate projects with an explicit flag
 
 **Status:** Superseded (2026-07-17) — the owner chose to render the full
 15-project catalogue, ranked strongest-first by the `gridProjects` array order
@@ -191,7 +193,7 @@ hard-coding a second list would duplicate data.
 **Consequences:** A project can be promoted or removed from the grid with one flag.
 Overall project counts still include the full catalogue.
 
-## D-011 — Prefer native semantics and lower DOM complexity
+## PF-011 — Prefer native semantics and lower DOM complexity
 
 **Status:** Accepted
 
@@ -207,7 +209,7 @@ work without removing content or interaction.
 **Consequences:** The decoration is intentionally less dense. Semantic list rows are
 now direct `dt`/`dd` content.
 
-## D-012 — Keep client interaction small, native, and defensive
+## PF-012 — Keep client interaction small, native, and defensive
 
 **Status:** Accepted
 
@@ -225,7 +227,7 @@ the static portfolio's primary tasks.
 components. If complexity grows substantially, split scripts by responsibility
 before considering a framework.
 
-## D-013 — Keep metadata derived and verifiable
+## PF-013 — Keep metadata derived and verifiable
 
 **Status:** Accepted
 
@@ -243,7 +245,7 @@ miss during ordinary visual review.
 disappear. New routes should be tested against canonical construction and sitemap
 generation.
 
-## D-014 — Record the 2026-07-16 audit in full before implementing any of it
+## PF-014 — Record the 2026-07-16 audit in full before implementing any of it
 
 **Status:** Accepted
 
@@ -268,7 +270,7 @@ yet fixed (B1–B31 in the report). Fixes should reference finding IDs so the au
 documents double as a work log. The audit documents may be pruned or archived
 after the roadmap is executed.
 
-## D-015 — Keep a real-browser smoke suite alongside the build gate
+## PF-015 — Keep a real-browser smoke suite alongside the build gate
 
 **Status:** Accepted (2026-07-17)
 
@@ -291,7 +293,7 @@ supply-chain surface unchanged.
 downloads and flakiness are not worth it for a static page yet); releases
 follow the checklist in the current checkpoint, which includes running it.
 
-## D-016 — The site must never outbid the résumé
+## PF-016 — The site must never outbid the résumé
 
 **Status:** Accepted (2026-07-17)
 
@@ -320,7 +322,7 @@ currently holds the branch out of `main` — not as a caution but as a gate. The
 owner chose site-first deliberately, knowing the sequencing. It clears when the
 résumé is refreshed (roadmap H-v5, which also closes input I7).
 
-## D-017 — Feature work follows committed build specs
+## PF-017 — Feature work follows committed build specs
 
 **Status:** Accepted (2026-07-18)
 
@@ -344,7 +346,7 @@ rationale survives for future sessions.
 Specs are historical documents once shipped — corrections land in the code
 and the deviation note, not by rewriting the spec.
 
-## D-018 — Published copy names the work, not the tooling
+## PF-018 — Published copy names the work, not the tooling
 
 **Status:** Accepted (2026-09-07, owner instruction)
 
@@ -387,7 +389,7 @@ lesson: when accuracy and this rule collide, describe the scope of the work
 rather than the method** — a method claim is what created the conflict, and the
 site does not need one.
 
-## D-019 — Measured outcomes are a separate field from specifications
+## PF-019 — Measured outcomes are a separate field from specifications
 
 **Status:** Accepted (2026-09-07)
 
@@ -410,7 +412,7 @@ centroid model. For those the header itself was the over-claim. Two fixes were
 available: tag the eight rows, or stop the header asserting something untrue of
 them. The header is now **"Key figures"**, which is accurate for all thirty and
 adds no per-row hedging — the alternative would have reintroduced exactly the
-status qualifiers D-018's H1c addendum removed. The rule that every row carries
+status qualifiers PF-018's H1c addendum removed. The rule that every row carries
 traceable evidence is unchanged; only the claim about *how* it was obtained is.
 
 **Why:** Mixing the two erases the distinction that gives the numbers their
@@ -424,7 +426,7 @@ loosening the rule. A later audit found the table currently mixes measured and
 modelled rows without distinguishing them; adding a per-row kind flag is the
 open follow-up.
 
-## D-020 — Positional labels are derived, never authored
+## PF-020 — Positional labels are derived, never authored
 
 **Status:** Accepted (2026-09-07)
 
@@ -438,7 +440,7 @@ derives the zero-padded label from array index. Cross-references resolve through
 in documentation names cards, and states the section order once rather than
 repeating per-card numbers.
 
-**Why:** This is D-009's single-source rule applied to a value that looked too
+**Why:** This is PF-009's single-source rule applied to a value that looked too
 trivial to derive. The cost of getting it wrong was demonstrated the same day:
 inserting the Switchboard shifted two cards, and the footer terminal's
 `i2cdetect` output — which labels two I²C addresses as bench parts from a named
@@ -449,7 +451,7 @@ work. A hardcoded label had silently become a lie.
 as "Full detail: above". Any future surface that references a card must resolve
 it by slug.
 
-## D-021 — Substantive content is adversarially audited before it can merge
+## PF-021 — Substantive content is adversarially audited before it can merge
 
 **Status:** Accepted (2026-09-07)
 
@@ -481,7 +483,7 @@ failure the audit exists to prevent. The arithmetic pass is not optional: it
 caught a hand-maintained repository count that had drifted from 19 to 20 in the
 most visible band on the page.
 
-## D-022 — Omission is permitted; assertion must be true
+## PF-022 — Omission is permitted; assertion must be true
 
 **Status:** Accepted (2026-09-08, owner instruction and its boundary)
 
@@ -519,15 +521,15 @@ cost the source records as unaffected by the dispute. Worked examples are in
 the H1c addendum. A later session removing hedging must check it is deleting a
 qualifier, not inverting a fact.
 
-## D-023 — The public surfaces derive from one source, in one direction
+## PF-023 — The public surfaces derive from one source, in one direction
 
-**Status:** Accepted (2026-09-08); the LinkedIn staging file moved under D-026
+**Status:** Accepted (2026-09-08); the LinkedIn staging file moved under PF-026
 
 **Context:** The work is now visible in four places: the site, the résumé PDF,
 the GitHub profile and LinkedIn. Written independently they drift, and the
 inconsistency between them is what a reader notices first.
 
-**Decision:** The résumé is the upper bound (D-016). The site sits at or below
+**Decision:** The résumé is the upper bound (PF-016). The site sits at or below
 it. The GitHub profile README and the LinkedIn copy are **derived from the site
 and the résumé, never authored fresh** — and when a claim changes, it changes at
 the source and flows outward. `LINKEDIN.md` in the private `profile-workspace`
@@ -545,7 +547,7 @@ LinkedIn draft. LinkedIn cannot be written by an agent — no API, and a login i
 never handled — so its deliverable is paste-ready text measured against the real
 field limits, not a posted profile.
 
-## D-024 — Owner corrections to the roles and spoken languages
+## PF-024 — Owner corrections to the roles and spoken languages
 
 **Status:** Accepted (2026-11-07, owner)
 
@@ -558,14 +560,14 @@ Mumbai, hybrid. Japanese, at professional working proficiency, joins the spoken
 languages. Where the owner's answer and the site differed, the answer stands.
 
 **Why:** a screener reading two surfaces side by side sees only the discrepancy
-(D-023), and the owner is the only source for these facts.
+(PF-023), and the owner is the only source for these facts.
 
-**Consequences:** Applied in the D-023 order: résumé, site, GitHub. "Intern" leaves
+**Consequences:** Applied in the PF-023 order: résumé, site, GitHub. "Intern" leaves
 the Radiogeet title, but the About paragraph and the Anti-Collision card still
 describe the work as an internship, so nothing is hidden. The résumé says
 "six-month engagement"; whether to add "(Internship)" there is open.
 
-## D-025 — The company is Tata Steel Colors, formerly Tata BlueScope Steel
+## PF-025 — The company is Tata Steel Colors, formerly Tata BlueScope Steel
 
 **Status:** Accepted (2026-11-07, owner)
 
@@ -580,37 +582,37 @@ date for the buyout.
 **Why:** the copy is in the present tense ("live", "runs today"), so the current
 name fits. A reader can look it up, and it keeps the part most readers know. The
 former name ties it to when the work began. No date is given because the sources
-disagree, and D-022 prefers omission to a shaky assertion.
+disagree, and PF-022 prefers omission to a shaky assertion.
 
 **Consequences:** The name was changed in the résumé, the site copy, the `TERMS`
 list in `About.astro`, `og.png`, the READMEs and the repo description. Dated records
 in `docs/` and `CHANGELOG.md` keep the old wording, because they record what was
 true when written. The legal name was not checked in the company registry.
 
-## D-026 — LinkedIn copy is staged in the private `linkedin` repo
+## PF-026 — LinkedIn copy is staged in the private `linkedin` repo
 
-**Status:** Accepted (2026-11-07, owner); supersedes the staging detail in D-023
+**Status:** Accepted (2026-11-07, owner); supersedes the staging detail in PF-023
 
-**Context:** D-023 kept the LinkedIn text in `LINKEDIN.md` in `profile-workspace`.
+**Context:** PF-023 kept the LinkedIn text in `LINKEDIN.md` in `profile-workspace`.
 A dedicated private `linkedin` repo now holds the profile snapshot, audit and
 posts, and that file had fallen out of date.
 
 **Decision:** The checked text is `profile/rewrite.md` in the `linkedin` repo, and
-the checklist of what to apply is `profile/update-plan.md`. D-023 otherwise stands:
+the checklist of what to apply is `profile/update-plan.md`. PF-023 otherwise stands:
 LinkedIn derives from the site and the résumé, never the other way round.
 
 **Why:** one place for the text, beside the record of what the profile says today.
-The profile is still edited by hand, for the reason D-023 gives.
+The profile is still edited by hand, for the reason PF-023 gives.
 
 **Consequences:** `LINKEDIN.md` carries a notice pointing to the new file.
 
-## D-027 — The 8 Nov profile update: new boards, freelance work, pcbrouter out
+## PF-027 — The 8 Nov profile update: new boards, freelance work, pcbrouter out
 
 **Status:** Accepted (2026-11-08, owner)
 
 **Context:** The owner is sending the profile to a recruiter. The résumé, the site
 and the GitHub profile stopped at the September work, and two questions were open:
-the Radiogeet wording (D-024) and whether the autorouter should follow LinkedIn off
+the Radiogeet wording (PF-024) and whether the autorouter should follow LinkedIn off
 the other surfaces (L-021 in the `linkedin` repo).
 
 **Decision:**
@@ -621,24 +623,24 @@ the other surfaces (L-021 in the `linkedin` repo).
   unnamed, and the unreleased power bank is described without its parts (L-005).
 - pcbrouter leaves the résumé, the site and the GitHub profile.
 - Radiogeet is described by its title, Embedded Engineer, everywhere. This
-  supersedes the part of D-024 that kept "internship" in the About paragraph and
+  supersedes the part of PF-024 that kept "internship" in the About paragraph and
   the Anti-Collision card. LinkedIn's employment-type field is left to the owner.
 
-**Why:** a screener comparing two surfaces should see one story (D-023). The new
+**Why:** a screener comparing two surfaces should see one story (PF-023). The new
 figures come from the Board A specification and its 2026-10-16 verification
 record, the room-sensing node's design records and fabrication package, and the
 freelance engagement records. Each subject was audited against those sources
-before merging (D-021), and the wording changed where an audit found a gap:
+before merging (PF-021), and the wording changed where an audit found a gap:
 "two revisions" became "its two-layer successor", because a V1 also exists, and
 the power bank's status names what is still to do.
 
-**Consequences:** Applied in the D-023 order: résumé (`profile-workspace`
+**Consequences:** Applied in the PF-023 order: résumé (`profile-workspace`
 `7414df6`, `2778024`), site, GitHub profile, then the LinkedIn plan and the Upwork
 drafts. The résumé stays at three pages after the trims `ROADMAP.md` lists as
 needing no input. Zone Controller V2 was never built, so the bring-up wording now
 covers only the boards built so far.
 
-## D-028 — The profile describes the work, not its status or check counts
+## PF-028 — The profile describes the work, not its status or check counts
 
 **Status:** Accepted (2026-11-08, owner)
 
@@ -656,16 +658,16 @@ Specifications, design reasoning and real outcomes ("live in three rooms",
 experience before education.
 
 **Why:** a recruiter skims, and these details read as project notes rather than
-experience. D-022 already allows any omission, and nothing true is lost from the
+experience. PF-022 already allows any omission, and nothing true is lost from the
 record: the figures remain in the eOS and project repositories and in the dated
 entries of this file and `CHANGELOG.md`.
 
 **Consequences:** Unbuilt boards are described as designed, never as deployed,
 and work in progress keeps a present-tense verb ("Redesigning", "Currently
-designing"), so every line still holds up when asked about. D-019's metrics
+designing"), so every line still holds up when asked about. PF-019's metrics
 tables keep only rows that are specifications or measured results.
 
-## D-029 — The Anti-Collision work is hardware and firmware
+## PF-029 — The Anti-Collision work is hardware and firmware
 
 **Status:** Accepted (2026-11-08, owner)
 
@@ -689,7 +691,7 @@ work. The résumé stays two pages. Published 2026-11-08 on the owner's word ("p
 deploy run 42421230132 passed, and the live PDF matched the build. The GitHub profile
 README and account bio were changed the same way; the Upwork drafts wait for his word.
 
-## D-030 — Anti-Collision details: DWM1000, traffic-light zones, PLC braking, logging
+## PF-030 — Anti-Collision details: DWM1000, traffic-light zones, PLC braking, logging
 
 **Status:** Accepted and published (2026-11-17, owner said "Publish"); deploy run 44137056158 passed, live PDF identical to the build
 

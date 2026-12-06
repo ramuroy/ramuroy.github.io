@@ -1,6 +1,6 @@
 # CV refresh brief — 2026-09-08 (roadmap H-v5)
 
-The last merge gate. **D-016** requires that no site claim exceed the résumé;
+The last merge gate. **PF-016** requires that no site claim exceed the résumé;
 the June 2026 export describes none of the five projects the site now carries,
 so this branch cannot reach `main` until the CV covers them.
 
@@ -26,7 +26,7 @@ tagging still need doing at export time.
 
 The Elipse role currently has three sub-blocks: eOS, ESP32 Firmware, Build
 System & Tooling. **Add a fourth.** Everything here is at or above what the
-site's cards claim, which is what D-016 requires.
+site's cards claim, which is what PF-016 requires.
 
 > **– Hardware / PCB Design**
 >
@@ -176,5 +176,5 @@ invented.
 
 Provide the `.tex` (Overleaf download or the file itself). The edits above map
 onto it directly, `pdflatex` is available locally, and the result can be
-dropped into `public/Ramu_Roy_Resume.pdf` — which clears **D-016** and, with
-D-021 already closed, unblocks the merge to `main`.
+dropped into `public/Ramu_Roy_Resume.pdf` — which clears **PF-016** and, with
+PF-021 already closed, unblocks the merge to `main`.

@@ -1,7 +1,7 @@
 # Documentation index
 
 **Changing a public fact?** The résumé changes first, then the site, then GitHub
-and LinkedIn (D-016, D-023). The name of a company or role can also sit in a
+and LinkedIn (PF-016, PF-023). The name of a company or role can also sit in a
 highlight list, an image or GitHub metadata, so search those too (see the
 [2026-11-07 checkpoint](checkpoints/2026-11-07-corrections.md), section 2).
 
@@ -34,7 +34,7 @@ order for everything else.
    and [`design-specs/h2-board-lightbox.md`](design-specs/h2-board-lightbox.md).
 8. [2026-07-18 Tier 3 release checkpoint](checkpoints/2026-07-18-tier3-release.md) —
    the trio + terminal: process, decisions, review evidence, resume steps.
-   All build specs live in [design-specs/](design-specs/) (D-017).
+   All build specs live in [design-specs/](design-specs/) (PF-017).
 9. [2026-07-17 Phase 0 release checkpoint](checkpoints/2026-07-17-phase0-release.md) —
    what shipped, every decision with rationale, release evidence, resume steps.
 10. [2026-07-16 audit checkpoint](checkpoints/2026-07-16-full-audit.md) — what the
@@ -61,11 +61,11 @@ derived labels, and the pre-merge audit).
 - Update `CHANGELOG.md` for every branch intended to become a release.
 - Update `roadmap-remaining.md` as items land — change the Status column, annotate
   owner inputs as they are partly answered, and delete a row only when shipped.
-- Add a build spec under `design-specs/` before substantive feature work (D-017).
+- Add a build spec under `design-specs/` before substantive feature work (PF-017).
   A shipped spec is a historical document: corrections land in the code and the
   commit's deviation note, or in a dated addendum, never by rewriting it.
 - Keep completed and pending verification clearly separated; never convert an
   intended check into a claimed result.
-- **These documents are public.** D-018 governs `docs/` and `CHANGELOG.md` exactly
+- **These documents are public.** PF-018 governs `docs/` and `CHANGELOG.md` exactly
   as it governs the rendered page: describe the work, not the tooling behind it,
   and never record AI assistance.

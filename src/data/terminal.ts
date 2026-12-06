@@ -1,6 +1,6 @@
 /* =====================================================================
    TERMINAL DATA (T3.5) — every output line is derived from site.ts
-   (D-009). No resume claims are authored here (D-016); the only literals
+   (PF-009). No resume claims are authored here (PF-016); the only literals
    are shell furniture and public datasheet constants (AHT10 = 0x38,
    ADS1115 = 0x48), and the i2c output labels itself as bench parts from the
    anti-collision card — resolved through figOf, never typed — rather than as
@@ -70,7 +70,7 @@ export const dmesgLines = bootLines
   .map((l) => `[ ${l.ts} ] ${l.text}${l.ok ? "  [ ok ]" : ""}`);
 
 /* Shell furniture, not claims — every clause verifiable: Astro static build,
-   strict CSP meta, D-006 (works without js), colophon (no trackers), GitHub
+   strict CSP meta, PF-006 (works without js), colophon (no trackers), GitHub
    Pages host. PREEMPT_NONE is the joke: a static site has no runtime to
    preempt. rev.2026 mirrors hero.topmark. */
 export const unameLine =

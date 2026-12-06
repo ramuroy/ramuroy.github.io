@@ -38,10 +38,10 @@ Nothing here requires a rewrite. The fixes are surgical, and the roadmap is deli
 | Claimed stats | "19 GitHub repos" matches the live GitHub API exactly. Cert scores (85/88) match the resume. Dates/roles/education match the resume. |
 | Color contrast | Every text token passes WCAG AA on every surface: body text 16.4:1, secondary 9.4:1, muted 5.5:1, accent-text 13.3:1. Only decorative elements (faint section numerals 3.3:1, hairline borders) sit lower — acceptable for non-content. |
 | Security posture | Strict same-origin CSP with hashed inline scripts; `style-src-attr` scoped narrowly; no third-party requests at all; external links carry `noopener noreferrer`; JSON-LD `<` escaped. |
-| Progressive enhancement | The D-006 fail-open contract holds for *content*: with JS disabled, everything is readable, real stat values ship in markup, `<details>` works natively. (Three interaction gaps were found — mobile nav, copy buttons, see B11 & P2 — but no content is ever lost.) |
+| Progressive enhancement | The PF-006 fail-open contract holds for *content*: with JS disabled, everything is readable, real stat values ship in markup, `<details>` works natively. (Three interaction gaps were found — mobile nav, copy buttons, see B11 & P2 — but no content is ever lost.) |
 | Fonts | Self-hosted, Latin-subset, 111 KB total for three variable families — reasonable payload (loading strategy has issues, see §7, but the payload itself is fine). |
 | Data model | `site.ts` single-source-of-truth with derived aggregates works as documented; the wiring is sound (drift that was found is textual, not structural — see B31 and the content-consistency nits). |
-| Docs | `docs/decisions.md` D-001…D-013 accurately describe the code as it exists. |
+| Docs | `docs/decisions.md` PF-001…PF-013 accurately describe the code as it exists. |
 
 ## 3. Defects
 
@@ -90,7 +90,7 @@ The scramble (`Hero.astro:156-187`) rewrites `textContent` of the live `<h1>` ev
 **Fix:** run the scramble in an `aria-hidden` visual span with the real name in a visually-hidden sibling (stable accessible name); use a mono font or `ch`-locked width for the scramble span to kill the jitter (JetBrains Mono is already loaded).
 
 **B11. Mobile nav is unusable without JavaScript** ✔ *(violates the site's own no-JS contract)*
-Under 720 px, `.nav__links` is hidden unconditionally (`global.css:223` — `opacity:0; visibility:hidden; pointer-events:none`) and only JS toggles `data-open`. With JS off/failed, a phone user has **no navigation at all** — on a site whose D-006 decision promises full no-JS function. Desktop is fine.
+Under 720 px, `.nav__links` is hidden unconditionally (`global.css:223` — `opacity:0; visibility:hidden; pointer-events:none`) and only JS toggles `data-open`. With JS off/failed, a phone user has **no navigation at all** — on a site whose PF-006 decision promises full no-JS function. Desktop is fine.
 **Fix:** gate the hidden state behind `.js` (`html:not(.js) .nav__links { position:static; opacity:1; visibility:visible; … }` renders the links as a static column), or move to a CSS-only disclosure pattern.
 
 **B12. Section headings are invisible in Windows High Contrast mode** ✔
@@ -191,7 +191,7 @@ Hero key-spec says "Anti-Collision @ **Tata Steel**" (`site.ts:79`) while every 
 
 ## 4. Animation & interaction critique
 
-The motion *infrastructure* is genuinely good — duration/easing tokens exist, the reveal system fails open per D-006, reduced-motion coverage is nearly complete, and the circuit/boot/LED ideas give the site a voice. The problems are discipline and consistency, not capability:
+The motion *infrastructure* is genuinely good — duration/easing tokens exist, the reveal system fails open per PF-006, reduced-motion coverage is nearly complete, and the circuit/boot/LED ideas give the site a voice. The problems are discipline and consistency, not capability:
 
 **4.1 Everything moves, so nothing means anything.** Seven infinite loops run simultaneously for the life of the page: title shimmer (×6 headings, 7 s), signal-rail node ping (2.2 s), LED breathe (2.4 s), pill pulse-dots (2 s), footer caret blink (1.06 s), scroll-cue nudge (2 s), circuit pulses (7–14 s with drop-shadow filters). Ambient motion should be reserved for *status* (the LED, the circuit current); attention motion should be *event-driven* (shimmer once when a heading enters view, replay on hover). This is the single biggest "themed template" tell on the site.
 
@@ -203,7 +203,7 @@ The motion *infrastructure* is genuinely good — duration/easing tokens exist, 
 
 **4.5 Choreography gaps.** Entrances fire per-container with hardcoded `--i` staggers that don't match actual column counts (`i % 4` for a grid that's 1–4 columns; `i % 3` for skills). The hero has no entrance at all — page pops fully rendered, then underlines + scramble fire on top. The lead-underline draw plays *behind* the boot overlay on first visits (finished before the user ever sees it — `Layout.astro:115` vs the 1.6 s overlay). The count-up finishes 300 ms after the gauge fill it accompanies.
 
-**4.6 What's missing (best opportunities, all in roadmap §10):** CSS scroll-driven animations for the rail/reveals/counters (works with JS disabled — an *upgrade* to the D-006 contract, not just decoration); `@starting-style` hero power-on choreography in board-bring-up order; animated `<details>` via `interpolate-size`; arrival feedback when anchor-navigating to a section; a scroll cue that acknowledges scrolling.
+**4.6 What's missing (best opportunities, all in roadmap §10):** CSS scroll-driven animations for the rail/reveals/counters (works with JS disabled — an *upgrade* to the PF-006 contract, not just decoration); `@starting-style` hero power-on choreography in board-bring-up order; animated `<details>` via `interpolate-size`; arrival feedback when anchor-navigating to a section; a scroll cue that acknowledges scrolling.
 
 ## 5. Design critique
 
@@ -243,7 +243,7 @@ All P3 items listed in §3; the ones worth prose: trim `<title>` to ≤60 chars 
 
 ## 9. Build & CI notes
 
-The verify-gate design (D-003) is genuinely good. Gaps, in priority order: **(1)** no PR/branch CI — the gate runs only post-merge (B20); **(2)** `cancel-in-progress: true` can kill a mid-flight production deploy (B19); **(3)** Node version is declared in three unsynchronized places and `engines` is unenforced (B22); **(4)** `check-build.mjs` blind spots (B21); **(5)** hygiene: SHA-pin actions, `timeout-minutes`, `persist-credentials: false`, dependabot for actions+npm, LICENSE decision (code-vs-content split), prettier + `.editorconfig`, tsconfig `strictest`. Worth considering once bugs are fixed: a tiny Playwright smoke (renders, nav works, no console errors) + `axe-core` pass + Lighthouse budget in the PR workflow — this repo is exactly small enough for that to stay fast.
+The verify-gate design (PF-003) is genuinely good. Gaps, in priority order: **(1)** no PR/branch CI — the gate runs only post-merge (B20); **(2)** `cancel-in-progress: true` can kill a mid-flight production deploy (B19); **(3)** Node version is declared in three unsynchronized places and `engines` is unenforced (B22); **(4)** `check-build.mjs` blind spots (B21); **(5)** hygiene: SHA-pin actions, `timeout-minutes`, `persist-credentials: false`, dependabot for actions+npm, LICENSE decision (code-vs-content split), prettier + `.editorconfig`, tsconfig `strictest`. Worth considering once bugs are fixed: a tiny Playwright smoke (renders, nav works, no console errors) + `axe-core` pass + Lighthouse budget in the PR workflow — this repo is exactly small enough for that to stay fast.
 
 ---
 
@@ -283,7 +283,7 @@ The verify-gate design (D-003) is genuinely good. Gaps, in priority order: **(1)
 | 3.1 | **PCB layer viewer from his real KiCad boards** — `kicad-cli`-exported layer SVGs of the Transformerless PSU with CSS-only (`:has` checkbox) layer toggles; verifiable against the linked repo; works without JS. | high | L |
 | 3.2 | **Oscilloscope hero scene** — replace the generic constellation with a scope rendering the ticker strings as correctly-framed UART bytes; phosphor persistence; measurement cursors on pointer; static SVG trace for no-JS/reduced-motion. | med | L |
 | 3.3 | **Print as a datasheet** — beyond bug B3: print tokens, running header ("RR-2026 — REV A"), forced-open details, square corners. Ctrl+P → component datasheet is a memorable artifact. | med | M |
-| 3.4 | **CSS scroll-driven migration** — rail fill, reveals, counters on `scroll()`/`view()` timelines behind `@supports`; motion then works with JS disabled (upgrades D-006). | med | M |
+| 3.4 | **CSS scroll-driven migration** — rail fill, reveals, counters on `scroll()`/`view()` timelines behind `@supports`; motion then works with JS disabled (upgrades PF-006). | med | M |
 | 3.5 | **Footer terminal easter egg** — the blinking `rr@embedded:~$` prompt finally pays off: help / whoami / ls projects / cat resume.txt / dmesg / reboot; plus a DevTools console signature. | med | M |
 | 3.6 | **Hero power-on choreography** — `@starting-style` entrance in board-bring-up order (LED → titleblock → name → underlines → CTAs → spec card), sub-1 s, zero JS. | low | M |
 | 3.7 | **Experience timeline in instrument language** — employment periods as logic-analyzer waveform glyphs (active role "still high"). | low | M |
@@ -638,4 +638,4 @@ These were raised by an auditor but did not survive adversarial verification —
   `checkpoints/2026-07-16-full-audit.md`.
 - **Nothing has been changed in the site's source.** Per the owner's instruction,
   this audit is read-only; implementation starts only on explicit go-ahead
-  (decision D-014).
+  (decision PF-014).

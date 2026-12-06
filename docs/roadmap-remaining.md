@@ -7,7 +7,7 @@ roadmap with full implementation sketches), `audit-data-2026-07-16.json`
 §7 lists. Update the Status column as items land; delete rows only when shipped.
 
 **Corrections, 2026-11-07:** role, language and company name corrections are live
-(D-024, D-025). Current state and open items:
+(PF-024, PF-025). Current state and open items:
 [2026-11-07 checkpoint](checkpoints/2026-11-07-corrections.md).
 
 **Hardware & PCB pass, 2026-09-07 (branch, awaiting owner review and the CV
@@ -16,13 +16,13 @@ Zone Controller, eOS Switchboard, pcbrouter and Ember (scope extended by the
 owner mid-pass; see the spec's H1a addendum) — plus the `metrics[]` and
 `image` fields they introduced, a rewritten PCB & Hardware skills group, the Elipse hardware bullet
 and hardware SEO terms. Build spec: [`design-specs/h1-hardware-and-pcb.md`](design-specs/h1-hardware-and-pcb.md).
-**MERGED AND DEPLOYED 2026-09-08.** Both gates cleared — D-021 by adjudication,
-D-016 by the résumé refresh — then fast-forwarded to `main` and shipped. Current
+**MERGED AND DEPLOYED 2026-09-08.** Both gates cleared — PF-021 by adjudication,
+PF-016 by the résumé refresh — then fast-forwarded to `main` and shipped. Current
 state and open items: [2026-09-08 checkpoint](checkpoints/2026-09-08-release-and-profiles.md).
 
 **Verification status 2026-09-08 — CLEAR.** Round two is adjudicated: 48
-candidates → 29 held → 15 distinct after duplicates, **all 15 fixed**. D-021 is
-satisfied; D-016 (the résumé) is the only remaining merge gate. The history below is kept because the numbers
+candidates → 29 held → 15 distinct after duplicates, **all 15 fixed**. PF-021 is
+satisfied; PF-016 (the résumé) is the only remaining merge gate. The history below is kept because the numbers
 matter: two correction rounds were themselves audited, and each found real
 defects in the one before it.
 
@@ -37,12 +37,12 @@ command: [2026-09-07 checkpoint](checkpoints/2026-09-07-hardware-pass.md) §3.
 
 **Merge blockers — NONE OPEN as of 2026-09-08.**
 
-1. ~~**D-016** — the June 2026 CV export describes none of this work.~~
+1. ~~**PF-016** — the June 2026 CV export describes none of this work.~~
    **CLEARED:** the résumé now covers all eight flagship cards at or above site
    scope, verified term by term (H-v5).
-2. ~~**D-021** — substantive content is adversarially audited before it can
+2. ~~**PF-021** — substantive content is adversarially audited before it can
    merge.~~ **CLEARED 2026-09-08:** round two adjudicated, all 15 confirmed
-   defects fixed including the schematic wording. **D-016 is now the only gate.**
+   defects fixed including the schematic wording. **PF-016 is now the only gate.**
 
 ## Outstanding from the 2026-09-07 hardware pass
 
@@ -50,22 +50,22 @@ command: [2026-09-07 checkpoint](checkpoints/2026-09-07-hardware-pass.md) §3.
 |---|---|---|---|
 | H-v1 | Adjudicate the second audit's 48 candidate findings | S | **DONE 2026-09-08** — 10 judges, 2 lenses per card, 0 failures: 29 held, 19 refuted, 14 of the held marked duplicates → **15 distinct defects** |
 | H-v2 | Fix what survives adjudication, one commit per card | M | **DONE 2026-09-08** — 14 of 15 fixed across four commits; the fifteenth is the schematic wording, held for I8 |
-| H-v3 | Settle the schematic-wording tension (owner input I8) | S | **DONE 2026-09-08** — owner chose to claim neither method and state ownership scope instead; D-018 amended with the general rule |
-| H-v4 | Reconcile `metrics[]` with D-019 | M | **DONE 2026-09-08** — the over-claim was the table header, not the rows: 8 of 30 are design ratings or computed screens. Header is now "Key figures"; D-019 amended. Per-row tagging was rejected as re-hedging |
-| H-v5 | CV refresh | M | **DONE 2026-09-08** — source found in the private `profile-workspace` repo, edits applied and recompiled locally (4 → 3 pages), PDF installed. **D-016 CLEARED** |
+| H-v3 | Settle the schematic-wording tension (owner input I8) | S | **DONE 2026-09-08** — owner chose to claim neither method and state ownership scope instead; PF-018 amended with the general rule |
+| H-v4 | Reconcile `metrics[]` with PF-019 | M | **DONE 2026-09-08** — the over-claim was the table header, not the rows: 8 of 30 are design ratings or computed screens. Header is now "Key figures"; PF-019 amended. Per-row tagging was rejected as re-hedging |
+| H-v5 | CV refresh | M | **DONE 2026-09-08** — source found in the private `profile-workspace` repo, edits applied and recompiled locally (4 → 3 pages), PDF installed. **PF-016 CLEARED** |
 | H-v6 | Board imagery | S | **PARTIAL 2026-09-08** — Zone Controller carries a black-mask 3D render and a four-layer copper plot, both click-to-full-size (spec H2). Switchboard has none; the Room Controller render was withdrawn by the owner (terminal blocks out of position) |
 
-## Public surfaces (D-023)
+## Public surfaces (PF-023)
 
 | # | Item | Status |
 |---|---|---|
-| P1 | Résumé refreshed, 4 → 3 pages, D-016 cleared | **DONE 2026-09-08** — source in the private `profile-workspace` repo, branch `cv/hardware-refresh-2026-09-08`. **Merged to `main` 2026-11-07.** |
+| P1 | Résumé refreshed, 4 → 3 pages, PF-016 cleared | **DONE 2026-09-08** — source in the private `profile-workspace` repo, branch `cv/hardware-refresh-2026-09-08`. **Merged to `main` 2026-11-07.** |
 | P2 | GitHub profile README leads with the 2026 work | **DONE 2026-09-08** |
 | P3 | Pinned repos | **DONE 2026-09-08 (owner)** — agents cannot pin; GitHub's API has no repository-pin mutation |
 | P4 | Repo metadata | **DONE 2026-09-08** — `IN4007`→`1N4007` on the most-starred repo, ten topics added to `aegis` (it had none), four descriptions rewritten |
-| P5 | LinkedIn | **REDRAFTED 2026-11-07**, not applied. Checked text and checklist are in the private `linkedin` repo (D-026). **Owner-only, applied by hand** |
+| P5 | LinkedIn | **REDRAFTED 2026-11-07**, not applied. Checked text and checklist are in the private `linkedin` repo (PF-026). **Owner-only, applied by hand** |
 | P6 | Make `pcbrouter` public | **owner decision** — Apache-2.0, re-runnable benchmarks, verifiable claims; the strongest artefact the owner controls and currently invisible |
-| P7 | Role, language and company name corrections | **DONE 2026-11-07** — résumé, site, `og.png`, GitHub profile README, Anti-Collision README and description (D-024, D-025) |
+| P7 | Role, language and company name corrections | **DONE 2026-11-07** — résumé, site, `og.png`, GitHub profile README, Anti-Collision README and description (PF-024, PF-025) |
 | P8 | GitHub account bio still has the old company name | **OPEN, owner** — the login here cannot edit account details; see the 2026-11-07 checkpoint, section 5 |
 
 **Already done and shipped 2026-07-17:** all 31 curated defects B1–B31, CI
@@ -73,7 +73,7 @@ verify workflow, branded 404, font preloads, dependabot, full 15-project
 strength-ordered grid. **Tier 1 no-input items done 2026-07-17 (awaiting
 owner review before merge):** T1.2 (Projects-first order, one-paragraph
 About, ≤3 scope-honest experience bullets with FIG refs, proof-first ticker),
-T1.3 (+ decision D-016), T1.7 (title 57 / description 153 chars), T1.8
+T1.3 (+ decision PF-016), T1.7 (title 57 / description 153 chars), T1.8
 (og.png regenerated from the committed scripts/og-card.html template).
 See CHANGELOG and the 2026-07-17 checkpoint.
 
@@ -89,15 +89,15 @@ See CHANGELOG and the 2026-07-17 checkpoint.
 | I6 | Portrait photo (for `Person.image`, possibly the site) | SEO polish |
 | I7 | ~~Next CV export~~ **DONE 2026-09-08** — Title/Author metadata set via hyperref; the IN4007 typo went with the hobby-project entry that was cut. Tagging remains, a `tagpdf` job for a later export | — |
 | I9 | ~~The résumé's LaTeX source~~ **FOUND 2026-09-08** in the private `ramuroy/profile-workspace` repo (`Resume.tex`, self-contained `article` class). Edits applied on branch `cv/hardware-refresh-2026-09-08`, pushed | — |
-| I8 | ~~Schematic wording~~ **ANSWERED 2026-09-08:** claim neither method; state ownership scope instead. Applied, and the general rule is recorded in D-018 | — |
+| I8 | ~~Schematic wording~~ **ANSWERED 2026-09-08:** claim neither method; state ownership scope instead. Applied, and the general rule is recorded in PF-018 | — |
 
 ## Tier 1 — recruiter-critical content (highest screening impact)
 
 | # | Item | Effort | Status |
 |---|---|---|---|
-| T1.1 | Measured outcomes as datasheet tables on every flagship (`metrics[]` per project) | M | **PARTIAL 2026-09-07** — `metrics[]` shipped, carried by five new cards (H1); eOS, anti-collision and voice still need I1. Open defect: rows mix measured and modelled figures without distinguishing them, which D-019 requires (H-v4) |
+| T1.1 | Measured outcomes as datasheet tables on every flagship (`metrics[]` per project) | M | **PARTIAL 2026-09-07** — `metrics[]` shipped, carried by five new cards (H1); eOS, anti-collision and voice still need I1. Open defect: rows mix measured and modelled figures without distinguishing them, which PF-019 requires (H-v4) |
 | T1.2 | Restructure for the 30-second screen | M | **SHIPPED 2026-07-17** |
-| T1.3 | Scope-honest verbs + D-016 rule | S | **SHIPPED 2026-07-17** |
+| T1.3 | Scope-honest verbs + PF-016 rule | S | **SHIPPED 2026-07-17** |
 | T1.4 | Contact conversion: EMAIL ME + CV in sticky nav, prefilled mailto subject, logistics rows in contact | S | partial (needs I2) |
 | T1.5 | Credibility sweep: hide ★ counts <10, rename "Object Detection over SPI"→IR presence detection, NPTEL verify links, retire score gauges | S | partial (needs I3) |
 | T1.6 | Proof stats under hero (production system · months live · stack layers · 0 cloud deps) replacing volume counts | S | blocked on I1 |
@@ -163,15 +163,15 @@ per-character typing/morph.
 
 ## Standing constraints (do not regress)
 
-No-JS baseline (D-006), `prefers-reduced-motion`, strict CSP with hash-gated
+No-JS baseline (PF-006), `prefers-reduced-motion`, strict CSP with hash-gated
 inline scripts, atomic no-attribution commits (`CONTRIBUTING.md`), site never
-outbids the résumé (D-016), owner approval before any `main` push.
+outbids the résumé (PF-016), owner approval before any `main` push.
 
 Added 2026-09-07 and easy to regress: published copy — **including `docs/` and
 `CHANGELOG.md`, since the repository is public** — names the work, not the
-tooling behind it, and never records AI assistance (D-018); `metrics[]` carries
-only what was measured, with evidence behind every row (D-019); FIG labels are
+tooling behind it, and never records AI assistance (PF-018); `metrics[]` carries
+only what was measured, with evidence behind every row (PF-019); FIG labels are
 derived from array order and referenced by slug through `figOf()`, never
-hand-authored (D-020); substantive content is adversarially audited before it
+hand-authored (PF-020); substantive content is adversarially audited before it
 merges, findings whose refuters fail are retained rather than dropped, and a
-partial audit is recorded as partial (D-021).
+partial audit is recorded as partial (PF-021).

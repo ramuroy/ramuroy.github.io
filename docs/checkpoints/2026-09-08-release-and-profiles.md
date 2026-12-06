@@ -12,11 +12,11 @@ while the work was still on a branch.
    judges collapsed 14 of the held as duplicates. **15 distinct defects.** All
    three "criticals" were downgraded to major on review.
 2. **Fixed all 15** (H-v2, H-v3), one commit per card.
-3. **Refreshed the résumé** (H-v5) — cleared D-016, the last merge gate.
+3. **Refreshed the résumé** (H-v5) — cleared PF-016, the last merge gate.
 4. **Merged and deployed.** Fast-forward, no merge commit; Pages green.
 5. **Reworked the Zone Controller imagery** — twice, on owner feedback.
 6. **Added a click-to-full-size lightbox** (spec H2).
-7. **Removed project-status reporting** from the cards (D-022).
+7. **Removed project-status reporting** from the cards (PF-022).
 8. **Renamed the figures table** from "Measured" to "Key figures" (H-v4).
 9. **Rewrote the GitHub profile**, re-pinned repos, fixed repo metadata.
 10. **Regenerated the LinkedIn draft** against the new résumé.
@@ -42,11 +42,11 @@ future evidence tables.
 
 ## 3. The two rules this session produced
 
-- **D-022 — omission is permitted; assertion must be true.** Status detail may be
+- **PF-022 — omission is permitted; assertion must be true.** Status detail may be
   dropped; facts may not be invented. The reasoning is economic, not moral:
   ~30 checkable figures sit on these cards, and one fabricated claim beside them
   discredits all of them at once.
-- **D-023 — the public surfaces derive from one source, in one direction.**
+- **PF-023 — the public surfaces derive from one source, in one direction.**
   Résumé is the upper bound; site sits at or below it; GitHub and LinkedIn derive
   from both. Update the source first.
 
@@ -55,7 +55,7 @@ future evidence tables.
 | | |
 |---|---|
 | `main` | deployed and live at ramuroy.github.io |
-| Merge gates | **both cleared** — D-021 by adjudication, D-016 by the résumé |
+| Merge gates | **both cleared** — PF-021 by adjudication, PF-016 by the résumé |
 | Résumé | 3 pages, Title/Author metadata set, source in `profile-workspace` |
 | GitHub profile | README rewritten; 6 repos pinned; metadata corrected |
 | LinkedIn | drafted, **not posted** — needs the owner |

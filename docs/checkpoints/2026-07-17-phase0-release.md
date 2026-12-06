@@ -26,7 +26,7 @@ Pages deploy run 29531079537 succeeded. The release bundled:
    workflow on PRs/branches, deploy-cancellation fix, engine-strict,
    dependabot. Full list: CHANGELOG "Phase 0 defect sweep".
 4. **Project grid change (owner decision):** all 15 grid projects render,
-   strength-ordered by array order; `featured` flag retired (D-010
+   strength-ordered by array order; `featured` flag retired (PF-010
    superseded).
 
 ## Release evidence (all recorded before merge)
@@ -52,7 +52,7 @@ Pages deploy run 29531079537 succeeded. The release bundled:
   token lacks the `workflow` scope, so pushes touching
   `.github/workflows/` were rejected; the machine's SSH key (authenticating
   as `ramuroy`) has no scope limits.
-- **Show all 15 projects, strength-ordered; D-010 superseded** (owner
+- **Show all 15 projects, strength-ordered; PF-010 superseded** (owner
   decision): full catalogue beats curation for this owner; ordering encodes
   value; star-sorting removed because a starred hobby board must not
   outrank stronger firmware work. Ranking = `gridProjects` array order —
@@ -70,7 +70,7 @@ Pages deploy run 29531079537 succeeded. The release bundled:
   its semantics; a browser-test iteration revealed the inline script runs
   before `nav/main/footer` are parsed, so inert targets are queried at call
   time and applied on `DOMContentLoaded`.
-- **A browser-level smoke suite is kept in-repo** (D-015 in
+- **A browser-level smoke suite is kept in-repo** (PF-015 in
   `docs/decisions.md`): the CSP/inert/scroll-spy class of defects is
   invisible to build-time validation; Playwright stays an on-demand
   install, not a dependency.

@@ -140,7 +140,7 @@ export type Flagship = {
       sit side by side on a full-width card and stack on a narrow one. */
   images?: { src: string; alt: string; caption: string; w: number; h: number }[];
   /** Partition/slot exhibit (T2.5). Weights are visual proportions only —
-      captions say "scheme"/"layout" deliberately; no sizes are claimed (D-016). */
+      captions say "scheme"/"layout" deliberately; no sizes are claimed (PF-016). */
   partitions?: {
     caption: string;
     segments: { name: string; weight: number; note?: string; active?: boolean }[];
@@ -154,7 +154,7 @@ export type Flagship = {
 /* FIG numbers are positional labels, so they are derived from the order of this
    array rather than typed into it: inserting or reordering a card must never
    mean hand-renumbering the ones below it (the same single-source rule as
-   D-009). Everything else about a card is authored here. */
+   PF-009). Everything else about a card is authored here. */
 const flagshipOrder: Omit<Flagship, "fig">[] = [
   {
     slug: "eos",

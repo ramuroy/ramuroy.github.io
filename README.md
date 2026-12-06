@@ -21,7 +21,7 @@ progressively enhanced client JavaScript.
   [release checkpoints](docs/checkpoints/) — **latest:
   [2026-09-07 hardware pass](docs/checkpoints/2026-09-07-hardware-pass.md), the
   right place to start when resuming**
-- [Feature build specs](docs/design-specs/) (D-017)
+- [Feature build specs](docs/design-specs/) (PF-017)
 - [Change history](CHANGELOG.md)
 
 ## Requirements
@@ -82,14 +82,14 @@ from the full arrays rather than duplicated as hard-coded display values.
 
 **Adding or reordering a flagship card.** Author it in `flagshipOrder` — do not
 write a `fig` field, because the FIG label is derived from array position and
-renumbering is automatic (D-020). Anything that refers to a card from elsewhere
+renumbering is automatic (PF-020). Anything that refers to a card from elsewhere
 must resolve it with `figOf(slug)`, which fails the build if the slug stops
 matching, rather than quoting a number that will drift.
 
 Two fields on a flagship card are optional and carry rules:
 
 - `metrics[]` — measured outcomes, rendered as a datasheet table separate from
-  `params` (D-019). `params` say what a thing *is*; `metrics` say what was
+  `params` (PF-019). `params` say what a thing *is*; `metrics` say what was
   *measured*. Every row needs evidence behind it — an invoice, an instrument, or
   a tool's recorded output — and `note` carries the qualifier that keeps the
   number honest. A card with no defensible numbers gets no table.
@@ -100,10 +100,10 @@ Two fields on a flagship card are optional and carry rules:
   click, and the underlying `<a href>` means that works without JavaScript.
 
 Content rules that bind every edit: no claim may exceed what the résumé says
-(D-016); copy names the work rather than the tooling behind it (D-018); anything
-may be left out but nothing untrue may be asserted (D-022); and the GitHub and
+(PF-016); copy names the work rather than the tooling behind it (PF-018); anything
+may be left out but nothing untrue may be asserted (PF-022); and the GitHub and
 LinkedIn copy derives from here and the résumé rather than being written fresh
-(D-023).
+(PF-023).
 
 `profile.githubRepoCount` is the one value that is not derived — check it against
 `https://api.github.com/users/ramuroy` when repository visibility changes.

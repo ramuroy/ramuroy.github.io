@@ -45,12 +45,12 @@ derive values from it rather than repeating content literals.
 The project grid renders `gridProjects` whole, in the array's authored order. That
 order **is** the editorial control — strongest engineering first — and there is no
 featured flag and no star sort, deliberately: a starred hobby board must not outrank
-stronger firmware work (D-010, superseded). To re-rank, move lines in `site.ts`.
+stronger firmware work (PF-010, superseded). To re-rank, move lines in `site.ts`.
 
 Flagship projects are authored in `flagshipOrder` and exported as `flagship`.
 Each entry carries `params` (what the thing *is*) and, optionally, `metrics`
-(what was *measured* — a separate field by D-019, rendered as a distinct
-datasheet table, headed "Key figures" — see D-019's amendment for why not
+(what was *measured* — a separate field by PF-019, rendered as a distinct
+datasheet table, headed "Key figures" — see PF-019's amendment for why not
 "Measured") and `images` (board renders or layout views; `w`/`h` are required so
 the card reserves layout space and cannot reflow as the picture decodes). Two
 images pair side by side on a wide card and stack on a narrow one, and each is
@@ -64,12 +64,12 @@ Current derived values include:
 - programming-language count (from the Languages skill group);
 - availability labels and indicators; and
 - **FIG labels**, derived from `flagshipOrder` position and never authored
-  (D-020). Cross-references resolve through the exported `figOf(slug)`, which
+  (PF-020). Cross-references resolve through the exported `figOf(slug)`, which
   **throws at build time** if a slug stops matching — used by the experience
   entries and by `terminal.ts` for the `i2cdetect` note.
 
 The one value that is *not* derived is `profile.githubRepoCount`: it is an
-externally observed fact (D-009) and drifts silently. It was found stale at 19
+externally observed fact (PF-009) and drifts silently. It was found stale at 19
 against a live 20 on 2026-09-07. Re-check it against
 `https://api.github.com/users/ramuroy` whenever repository visibility changes.
 

@@ -2,7 +2,7 @@
 // T3.5 — footer serial console. Ships closed: server-rendered `inert` +
 // visibility:hidden base state + an html:not(.js) display:none belt. Only
 // the bundled script below can open it, so without JS it is invisible,
-// unfocusable, and absent from the a11y tree (D-006). The script is
+// unfocusable, and absent from the a11y tree (PF-006). The script is
 // Astro-processed → bundled → CSP 'self'; no inline-script hash work.
 import { termPrompt } from "../data/site";
 ---
@@ -64,7 +64,7 @@ import { termPrompt } from "../data/site";
     let draft = "";
 
     // ---- output ----
-    // DOM APIs + textContent only — no innerHTML anywhere (D-008).
+    // DOM APIs + textContent only — no innerHTML anywhere (PF-008).
     const print = (lines: string[], opts: { echo?: boolean; grid?: boolean; sr?: string } = {}) => {
       const pre = document.createElement("pre");
       pre.className =

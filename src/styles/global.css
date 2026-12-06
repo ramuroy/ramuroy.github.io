@@ -821,7 +821,7 @@ body.cursor-on .cursor-glow { opacity: 1; }
 /* =====================================================================
    CSS SCROLL-DRIVEN ANIMATIONS (T3.4)
    Entrances move off JS onto view() timelines — they run even with JS
-   disabled, an upgrade to the D-006 contract.
+   disabled, an upgrade to the PF-006 contract.
    Contract: hidden states live ONLY in `from` keyframes (fill-mode both).
    Inactive timeline (unscrollable page) or animation:none (reduced motion,
    print) therefore always yields the final, fully-visible state.

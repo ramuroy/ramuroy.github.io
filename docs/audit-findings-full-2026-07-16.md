@@ -10,7 +10,7 @@ evidence (**Why**), the suggested fix, and the independent verifier's verdict an
 
 ### 1. [MAJOR] src/components/BootIntro.astro:25 — The boot-intro is:inline script is blocked by the emitted CSP (its hash is not in script-src), so the first-visit boot intro never runs in production.
 
-**Why (evidence):** astro.config.mjs enables Astro's CSP, which emits a <meta http-equiv="content-security-policy"> with script-src 'self' plus 6 sha256 hashes. Astro does not hash is:inline scripts. Verified against dist/index.html: sha256 of the emitted BootIntro inline script body is 'HkEC0mgz/9wBimkk0ndFimkJpZIqs5u3FYr+MJ7Y5hI=' which is NOT among the allowed hashes (only the Hero inline module hash 'iGvHKuQGe08fHDaGCA37TfcfoKjyVbBJNjMo9gUNNNk=' matches). Because this script sits in <body>, after the CSP meta, every enforcing browser refuses to execute it: `.boot` never gets `is-active` (stays display:none), the intro never shows, sessionStorage 'rr_boot' is never set, and 'rr:boot-done' never fires (the Hero scramble falls back to its 250ms path, so only the boot feature is dead). This contradicts docs/decisions.md D-005 and the boot feature's existence.
+**Why (evidence):** astro.config.mjs enables Astro's CSP, which emits a <meta http-equiv="content-security-policy"> with script-src 'self' plus 6 sha256 hashes. Astro does not hash is:inline scripts. Verified against dist/index.html: sha256 of the emitted BootIntro inline script body is 'HkEC0mgz/9wBimkk0ndFimkJpZIqs5u3FYr+MJ7Y5hI=' which is NOT among the allowed hashes (only the Hero inline module hash 'iGvHKuQGe08fHDaGCA37TfcfoKjyVbBJNjMo9gUNNNk=' matches). Because this script sits in <body>, after the CSP meta, every enforcing browser refuses to execute it: `.boot` never gets `is-active` (stays display:none), the intro never shows, sessionStorage 'rr_boot' is never set, and 'rr:boot-done' never fires (the Hero scramble falls back to its 250ms path, so only the boot feature is dead). This contradicts docs/decisions.md PF-005 and the boot feature's existence.
 
 **Suggested fix:** Allow the script explicitly: compute its hash and add it via the config's csp scriptDirective hashes (or Astro.insertScriptHash in Layout.astro), or convert BootIntro's script from is:inline to a normal processed <script> so Astro bundles/hashes it. Also extend scripts/check-build.mjs to hash every inline <script> in dist/index.html and assert each hash appears in the CSP meta — that check would have caught this.
 
@@ -1613,19 +1613,19 @@ evidence (**Why**), the suggested fix, and the independent verifier's verdict an
 
 ### 198. [MAJOR] .github/workflows/deploy.yml:4 — No PR- or branch-triggered validation workflow exists; the verify gate only runs on push to main, so broken changes are caught after merge.
 
-**Why (evidence):** The only workflow triggers are `push: branches: [main]` and `workflow_dispatch`. The repo's own docs (docs/decisions.md D-001, README) describe working on feature branches like codex/site-hardening-20260713 and merging after review, but nothing runs `npm run verify` (astro check + build + check-build) on pull requests or non-main pushes. A PR that fails type-check or build validation merges green and only fails during the production deploy run, blocking deployment of main until a follow-up fix.
+**Why (evidence):** The only workflow triggers are `push: branches: [main]` and `workflow_dispatch`. The repo's own docs (docs/decisions.md PF-001, README) describe working on feature branches like codex/site-hardening-20260713 and merging after review, but nothing runs `npm run verify` (astro check + build + check-build) on pull requests or non-main pushes. A PR that fails type-check or build validation merges green and only fails during the production deploy run, blocking deployment of main until a follow-up fix.
 
 **Suggested fix:** Add a `pull_request` (and optionally `push: branches-ignore: [main]`) trigger, either as a separate ci.yml job or by adding `pull_request: branches: [main]` to this workflow with an `if: github.event_name == 'push'` guard on the deploy job, so `npm run verify` gates merges.
 
-**Verifier:** CONFIRMED — deploy.yml is the only workflow and its triggers (lines 3-6) are exactly push to main and workflow_dispatch, so `npm run verify` (defined in package.json) never runs on PRs or feature branches despite docs/decisions.md D-001 documenting a feature-branch-then-merge workflow — broken changes would only fail during the post-merge deploy run.
+**Verifier:** CONFIRMED — deploy.yml is the only workflow and its triggers (lines 3-6) are exactly push to main and workflow_dispatch, so `npm run verify` (defined in package.json) never runs on PRs or feature branches despite docs/decisions.md PF-001 documenting a feature-branch-then-merge workflow — broken changes would only fail during the post-merge deploy run.
 
 ### 199. [MINOR] .github/dependabot.yml:0 — No dependabot or renovate configuration, so npm dependencies and GitHub Actions receive no automated update PRs.
 
-**Why (evidence):** .github/ contains only workflows/deploy.yml. docs/decisions.md D-002 records that the previous dependency graph accumulated security advisories precisely because nothing kept it current; without automation the same drift will recur, for both the five npm dependencies and the five action pins.
+**Why (evidence):** .github/ contains only workflows/deploy.yml. docs/decisions.md PF-002 records that the previous dependency graph accumulated security advisories precisely because nothing kept it current; without automation the same drift will recur, for both the five npm dependencies and the five action pins.
 
 **Suggested fix:** Add .github/dependabot.yml with weekly `npm` and `github-actions` ecosystems (the actions ecosystem also keeps SHA pins fresh if the SHA-pinning finding is adopted).
 
-**Verifier:** PLAUSIBLE — Premise verified: .github/ contains only workflows/deploy.yml with no dependabot.yml or renovate config anywhere in the repo, package.json has five runtime deps, and docs/decisions.md D-002 does record prior advisory drift — but whether to add update automation to a small static portfolio site is a maintenance-policy judgment call, not a defect in existing code.
+**Verifier:** PLAUSIBLE — Premise verified: .github/ contains only workflows/deploy.yml with no dependabot.yml or renovate config anywhere in the repo, package.json has five runtime deps, and docs/decisions.md PF-002 does record prior advisory drift — but whether to add update automation to a small static portfolio site is a maintenance-policy judgment call, not a defect in existing code.
 
 ### 200. [MINOR] .github/workflows/deploy.yml:8 — Workflow-level permissions grant pages:write and id-token:write to the build job, which only needs contents:read.
 
@@ -1653,7 +1653,7 @@ evidence (**Why**), the suggested fix, and the independent verifier's verdict an
 
 ### 203. [MINOR] .github/workflows/deploy.yml:27 — Node version is hardcoded as 22.12.0 in the workflow instead of reading .nvmrc, creating three places that must stay in sync.
 
-**Why (evidence):** setup-node uses `node-version: 22.12.0` while the same version is independently declared in .nvmrc (`22.12.0`) and package.json engines (`>=22.12.0`). docs/decisions.md D-002 explicitly aims for 'a single explicit toolchain' but the pin is duplicated; bumping .nvmrc later will silently leave CI on the old version.
+**Why (evidence):** setup-node uses `node-version: 22.12.0` while the same version is independently declared in .nvmrc (`22.12.0`) and package.json engines (`>=22.12.0`). docs/decisions.md PF-002 explicitly aims for 'a single explicit toolchain' but the pin is duplicated; bumping .nvmrc later will silently leave CI on the old version.
 
 **Suggested fix:** Replace `node-version: 22.12.0` with `node-version-file: .nvmrc` so the workflow always follows the repo's single source of truth.
 
@@ -1840,7 +1840,7 @@ evidence (**Why**), the suggested fix, and the independent verifier's verdict an
 
 ### 226. [MINOR] src/components/Contact.astro:21 — The two "copy" buttons render and are focusable without JavaScript but do nothing — a dead interactive control in the no-JS baseline.
 
-**Why (evidence):** The copy-btn <button> elements are server-rendered unconditionally; their only behavior comes from the deferred [data-copy] listener in Layout.astro. With JS disabled (or before the module loads on a slow connection), keyboard and screen-reader users encounter focusable buttons labelled "Copy email"/"Copy phone number" that silently do nothing when activated. Every other enhancement on the page (boot, reveals, counters) was made fail-open per docs/decisions.md D-006, but this one was missed.
+**Why (evidence):** The copy-btn <button> elements are server-rendered unconditionally; their only behavior comes from the deferred [data-copy] listener in Layout.astro. With JS disabled (or before the module loads on a slow connection), keyboard and screen-reader users encounter focusable buttons labelled "Copy email"/"Copy phone number" that silently do nothing when activated. Every other enhancement on the page (boot, reveals, counters) was made fail-open per docs/decisions.md PF-006, but this one was missed.
 
 **Suggested fix:** Hide the buttons by default and reveal them via the existing html.js hook (e.g. `.copy-btn { display: none } .js .copy-btn { display: inline-flex }`), or inject the buttons from the script that wires them.
 
@@ -1880,11 +1880,11 @@ evidence (**Why**), the suggested fix, and the independent verifier's verdict an
 
 ### 231. [POLISH] astro.config.mjs:13 — No clickjacking protection is possible with the current delivery: frame-ancestors cannot be set in a meta CSP and GitHub Pages sends no X-Frame-Options, so the site is freely framable.
 
-**Why (evidence):** The CSP is emitted as a <meta http-equiv> tag (GitHub Pages cannot set response headers), and the frame-ancestors directive is explicitly ignored in meta-delivered policies, so any site can iframe https://ramuroy.github.io for overlay/UI-redress tricks against visitors. Low practical risk for a portfolio, but it is an unexamined, undocumented gap in an otherwise deliberately documented security posture (docs/decisions.md D-005 discusses the CSP without mentioning this limitation).
+**Why (evidence):** The CSP is emitted as a <meta http-equiv> tag (GitHub Pages cannot set response headers), and the frame-ancestors directive is explicitly ignored in meta-delivered policies, so any site can iframe https://ramuroy.github.io for overlay/UI-redress tricks against visitors. Low practical risk for a portfolio, but it is an unexamined, undocumented gap in an otherwise deliberately documented security posture (docs/decisions.md PF-005 discusses the CSP without mentioning this limitation).
 
 **Suggested fix:** Record the accepted risk in docs/decisions.md, or if framing protection is wanted, move hosting behind a proxy that can send frame-ancestors/X-Frame-Options headers (e.g. Cloudflare Pages/Netlify in front of the same repo).
 
-**Verifier:** PLAUSIBLE — Premise fully accurate — CSP is meta-delivered (astro.config.mjs:12-28, confirmed in dist/index.html and scripts/check-build.mjs:30), frame-ancestors is spec-ignored in meta CSP, GitHub Pages sends no framing headers, and docs/decisions.md D-005 never mentions it — but for a static portfolio with no authenticated UI, treating this undocumented accepted risk as an issue is a judgment call.
+**Verifier:** PLAUSIBLE — Premise fully accurate — CSP is meta-delivered (astro.config.mjs:12-28, confirmed in dist/index.html and scripts/check-build.mjs:30), frame-ancestors is spec-ignored in meta CSP, GitHub Pages sends no framing headers, and docs/decisions.md PF-005 never mentions it — but for a static portfolio with no authenticated UI, treating this undocumented accepted risk as an issue is a judgment call.
 
 ### 232. [POLISH] docs/audit-notes-wip.md:0 — Two untracked audit scratch files (docs/audit-notes-wip.md, docs/site-audit-2026-07-16.md) are sitting inside the tracked docs/ tree and will be swept into the next commit by any `git add docs/` or `git add -A`.
 

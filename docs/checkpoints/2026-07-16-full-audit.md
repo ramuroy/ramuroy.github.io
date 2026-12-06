@@ -12,7 +12,7 @@ user reviews and approves.
 ## Repository state
 
 - Working branch: `codex/site-hardening-20260713` (unchanged source; audited at `9ecaab2`)
-- Production branch: `main` — untouched; only pushes to `main` deploy (see D-001)
+- Production branch: `main` — untouched; only pushes to `main` deploy (see PF-001)
 - New in this checkpoint: audit documents only (see "Artifacts produced")
 - Build gate status at audit time: `npm run verify` passes under Node 22.12
   (the system Node 20 cannot build Astro 7 — use `nvm use` or any Node ≥ 22.12)
@@ -73,7 +73,7 @@ re-run in a second orchestration. Nothing was lost.
 4. **Print output is near-invisible** — print rules recolor `body` but not the
    dark-theme tokens components actually use (B3).
 5. **The mobile nav is unusable without JavaScript** (B11) and the contact copy
-   buttons are focusable dead controls without JS — gaps in the D-006 contract.
+   buttons are focusable dead controls without JS — gaps in the PF-006 contract.
 6. **Double-clicking a copy button wedges it on "copied ✓"** permanently (B13).
 7. Content: the hero spec says "Tata Steel" where everything else (and the
    résumé) says "Tata Steel BlueScope"; the site says "Architected" where the

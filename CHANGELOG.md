@@ -5,7 +5,7 @@ that affect the source, generated site, development workflow, or deployment safe
 
 ## 2026-11-08 (evening) — Anti-Collision hardware work
 
-The owner's request (D-029), made résumé first.
+The owner's request (PF-029), made résumé first.
 
 ### Changed
 
@@ -19,7 +19,7 @@ The owner's request (D-029), made résumé first.
 
 ## 2026-11-08 (later) — a shorter, plainer profile
 
-The owner's request (D-028), made résumé first.
+The owner's request (PF-028), made résumé first.
 
 ### Changed
 
@@ -33,7 +33,7 @@ The owner's request (D-028), made résumé first.
 
 ## 2026-11-08 — newer boards, freelance work, pcbrouter removed
 
-The owner's choices of 8 Nov 2026 (D-027), made résumé first.
+The owner's choices of 8 Nov 2026 (PF-027), made résumé first.
 
 ### Added
 
@@ -56,7 +56,7 @@ The owner's choices of 8 Nov 2026 (D-027), made résumé first.
 
 ## 2026-11-07 — role, location, language and company name corrections
 
-Corrections the owner confirmed on 6 Nov 2026, made in the order D-023 sets:
+Corrections the owner confirmed on 6 Nov 2026, made in the order PF-023 sets:
 résumé first, then the site.
 
 ### Changed
@@ -77,12 +77,12 @@ résumé first, then the site.
 
 Merged to `main` and deployed. Built on `codex/site-hardening-20260713` from
 [`docs/design-specs/h1-hardware-and-pcb.md`](docs/design-specs/h1-hardware-and-pcb.md)
-and [`h2-board-lightbox.md`](docs/design-specs/h2-board-lightbox.md) per D-017,
+and [`h2-board-lightbox.md`](docs/design-specs/h2-board-lightbox.md) per PF-017,
 after a sweep of the owner's eOS and personal repositories established what board
 work exists and who authored it (git shortlog, per design file).
 
-**Both merge gates cleared before the merge**, in this order: **D-021** by
-adjudicating the second audit's findings, then **D-016** by refreshing the
+**Both merge gates cleared before the merge**, in this order: **PF-021** by
+adjudicating the second audit's findings, then **PF-016** by refreshing the
 résumé so the site no longer outbids it. The branch fast-forwarded — no merge
 commit — and the Pages deploy went green. Session record:
 [2026-09-08 checkpoint](docs/checkpoints/2026-09-08-release-and-profiles.md).
@@ -93,7 +93,7 @@ commit — and the Pages deploy went green. Session record:
   source and cut from 4 pages to 3. Gains a Hardware/PCB block in the Elipse role
   covering all three boards, and pcbrouter and Ember as Projects, in place of nine
   2024–25 hobby entries. Verified term by term against all eight flagship cards so
-  the site sits at or below it (D-016). Also closes roadmap **I7**: the PDF now
+  the site sits at or below it (PF-016). Also closes roadmap **I7**: the PDF now
   carries Title and Author metadata, and the `IN4007` typo left with the entry that
   contained it. Delta and reasoning:
   [`cv-refresh-brief-2026-09-08.md`](docs/cv-refresh-brief-2026-09-08.md).
@@ -123,23 +123,23 @@ commit — and the Pages deploy went green. Session record:
   Scope for the last two was extended by the owner mid-pass; the reasoning and
   the attribution re-check are in the build spec's H1a addendum.
 - **`metrics[]` on flagship cards (T1.1)** — measured outcomes as a bordered
-  datasheet table, deliberately distinct from `params` (D-019). Every row is
+  datasheet table, deliberately distinct from `params` (PF-019). Every row is
   sourced in the build spec's evidence table.
 - **`image` on flagship cards (T2.2)** — board renders with a required intrinsic
   size, so a card cannot reflow as the picture decodes, and a caption stating
   the image is a CAD render rather than a photograph of a built board. First
   asset: the Room Controller v2 render (WebP, 123 KB).
 - **`CONTRIBUTING.md`** — the working rules as plain repository conventions.
-- **Four decision records, D-018 to D-021** — copy names the work not the
+- **Four decision records, PF-018 to PF-021** — copy names the work not the
   tooling; metrics are separate from params; positional labels are derived;
   substantive content is adversarially audited before merge.
 
 ### Changed
 
 - **FIG numbers derive from array order** rather than being authored per card
-  (D-020), with cross-references resolving through `figOf(slug)`, which throws
+  (PF-020), with cross-references resolving through `figOf(slug)`, which throws
   at build time instead of shipping a broken reference.
-- **Published copy no longer names third-party tooling** (D-018, owner
+- **Published copy no longer names third-party tooling** (PF-018, owner
   instruction). Applied to the site, to every tracked document, and to this
   branch's commit messages. No claim depended on an omitted name.
 - **The assisted-session rules file left the repository.** Its tracked content
@@ -163,7 +163,7 @@ commit — and the Pages deploy went green. Session record:
   design ratings or computed screens, and for those the header was the
   over-claim. Tagging the eight would have put the status hedging back that the
   previous change removed; renaming the header fixes it at the root and is
-  accurate for all thirty. Every row still carries traceable evidence — D-019
+  accurate for all thirty. Every row still carries traceable evidence — PF-019
   amended to say so.
 - **Project status left the cards.** Order state, delivery counts, open bench
   items and conditional figures were internal project management, not
@@ -219,7 +219,7 @@ commit — and the Pages deploy went green. Session record:
 - **Board images open full size on click (spec H2).** Each image is wrapped in a
   real `<a href>` pointing at the asset, so without JavaScript a click opens the
   full-size image in the browser's own view — the lightbox is layered on a
-  working link rather than being the only way in (D-006). With JavaScript the
+  working link rather than being the only way in (PF-006). With JavaScript the
   click opens a native `<dialog>`, which supplies the focus trap, Escape and
   inert background from the platform; the script adds only what `showModal()`
   does not, which is returning focus to the trigger. Modified clicks pass
@@ -241,7 +241,7 @@ commit — and the Pages deploy went green. Session record:
   footprints carry no model in the board file — the custom lugs and RJ45
   magnetics — so those show as bare pads; that is the board as drawn.
 
-- **The public surfaces were brought in line (D-023).** The GitHub profile README
+- **The public surfaces were brought in line (PF-023).** The GitHub profile README
   now leads with the 2026 work instead of a table of 2024–25 Arduino builds, and
   states plainly where each project lives, since most are employer or private
   repositories. Repo metadata was corrected: `IN4007` → `1N4007` on the
@@ -272,7 +272,7 @@ byte-identical to the 2026-07-18 release. Pages deploy green in 44 s.
   so the exclusion itself does not name it.
 - The July audit documents describe their method rather than attributing it, and
   nine further documents that referenced the old filename or the old wording were
-  updated (D-018).
+  updated (PF-018).
 
 ## Released 2026-07-18 — Tier 3: platform craft and the terminal
 
@@ -291,7 +291,7 @@ grew 25 → 59 checks; all green against the production build.
   buffer), `uname -a`, `i2cdetect` (0x38/0x48 — FIG. 02 bench parts, labeled
   as such), `open <section>`, `clear`, `reboot` (replays the boot intro), and
   the canonical `sudo` line. Non-modal drawer, phosphor voice, all output via
-  textContent (D-008), commands derived from `site.ts` (D-009), absent without
+  textContent (PF-008), commands derived from `site.ts` (PF-009), absent without
   JS (static colophon renders instead), one-line DevTools signature.
 - **Hero power-on choreography (T3.6):** pure-CSS board-bring-up entrance
   (LED → name → IC topmark → lead with underline draws → CTAs → spec card,
@@ -301,7 +301,7 @@ grew 25 → 59 checks; all green against the production build.
 - **CSS scroll-driven animations (T3.4):** reveals, rule/trace draws, gauge
   fills, the signal rail, and the circuit parallax ride `view()`/`scroll()`
   timelines in supporting engines — entrances now work with JavaScript
-  disabled (D-006 upgraded). JS feature-detects the same query and stops
+  disabled (PF-006 upgraded). JS feature-detects the same query and stops
   observing those elements; Firefox stable keeps the JS path unchanged.
   Intentional behavior change: entrances are scrubbed and reversible.
 - **Animated disclosure (T3.8):** "Engineering detail" glides open (520 ms)
@@ -338,19 +338,19 @@ grew 25 → 59 checks; all green against the production build.
 ## Released 2026-07-17 — continuation docs and browser smoke suite
 
 - `scripts/browser-smoke.mjs`: the 25-check Playwright suite used for the
-  release, committed for reuse (Playwright installed on demand; D-015).
+  release, committed for reuse (Playwright installed on demand; PF-015).
 - `docs/roadmap-remaining.md`: canonical statused list of all remaining audit
   work and the owner inputs that unblock it.
 - `docs/checkpoints/2026-07-17-phase0-release.md`: release record — decisions
   with rationale, verification evidence, resume steps.
-- Documentation index, README, decisions (D-015), and prior checkpoint updated
+- Documentation index, README, decisions (PF-015), and prior checkpoint updated
   accordingly.
 
 ## Released 2026-07-17 — project grid: full catalogue, strength-ordered
 
 - All 15 grid projects render (previously the 7 `featured` ones), ordered
   strongest-first by the `gridProjects` array order; star-sorting removed and
-  the `featured` flag retired (supersedes D-010, owner decision). The
+  the `featured` flag retired (supersedes PF-010, owner decision). The
   "18 Projects" statistic now matches what visitors can actually see.
 
 ## Released 2026-07-17 — Phase 0 defect sweep (implemented 2026-07-16/17)
@@ -421,7 +421,7 @@ Branch: `codex/site-hardening-20260713` (documentation only; no site source chan
   design-panel proposals.
 - `docs/checkpoints/2026-07-16-full-audit.md` — session handoff: what was done,
   decisions made, user inputs still needed, and resume steps.
-- `docs/decisions.md` D-014 — record the audit in full before implementing any of
+- `docs/decisions.md` PF-014 — record the audit in full before implementing any of
   it.
 
 ### Changed

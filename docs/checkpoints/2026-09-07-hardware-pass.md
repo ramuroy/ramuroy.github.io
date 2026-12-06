@@ -31,7 +31,7 @@ Branch `codex/site-hardening-20260713`, working tree clean, `npm run verify` gre
 |---|---|
 | Branch | `codex/site-hardening-20260713`, pushed to `origin`; pushing a branch deploys nothing |
 | `origin/main` | `2a403d8` — scrubbed and deployed; carries none of the hardware work |
-| Merge gates | **D-016** (the June 2026 CV describes none of these five projects) and **D-021** (the second audit is unadjudicated) — both open |
+| Merge gates | **PF-016** (the June 2026 CV describes none of these five projects) and **PF-021** (the second audit is unadjudicated) — both open |
 | Backup ref | `backup/pre-msg-rewrite-2026-09-07` (pre commit-message rewrite) |
 
 ## 3. Open — a second audit found 48 more candidate findings
@@ -109,7 +109,7 @@ KiCad kept only where it is genuinely the tool used.
 
 ## 4. The five assessments (complete, drafts in hand)
 
-- **CV** — the blocker is narrower than it looks. D-016 needs only that no site
+- **CV** — the blocker is narrower than it looks. PF-016 needs only that no site
   claim exceed the résumé. Two actions lift it: a hardware/PCB block in the
   Elipse role covering the three boards, and replacing the nine hobby Projects
   entries with pcbrouter and Ember. Both drafted, with a cut manifest that keeps
@@ -136,22 +136,22 @@ KiCad kept only where it is genuinely the tool used.
 Every tracked document was audited against the code by an independent reader
 (38 stale statements, 36 gaps). What that produced:
 
-- **Four decision records, D-018 to D-021** — copy names the work not the tooling;
+- **Four decision records, PF-018 to PF-021** — copy names the work not the tooling;
   metrics are separate from params; positional labels are derived; substantive
   content is adversarially audited before merge. Each with its context, reasoning
-  and consequences, and D-018 carries its unresolved tension openly.
-- **Three older decisions corrected.** D-001 said `main` was untouched while `main`
-  had moved; D-003 described a three-step release gate that has been four steps
-  since the font check landed; D-016 read as a caution when it is a live blocker.
+  and consequences, and PF-018 carries its unresolved tension openly.
+- **Three older decisions corrected.** PF-001 said `main` was untouched while `main`
+  had moved; PF-003 described a three-step release gate that has been four steps
+  since the font check landed; PF-016 read as a caution when it is a live blocker.
 - **`architecture.md`** — had been stale since July, still documenting a `featured`
-  filter removed when D-010 was superseded. Now covers the new fields, derived FIG
+  filter removed when PF-010 was superseded. Now covers the new fields, derived FIG
   labels, the container query and why it is not a media query, the two JSON-LD
   blocks (it claimed one), the grid's real ordering invariant, and the font gate.
 - **`README.md`** — how to add a card without writing a `fig`, what evidence a
   metrics row needs, why an image caption must say what the image is.
 - **`docs/README.md`** — the index gave two contradictory reading orders, filed the
   newest spec under the wrong entry, and had no maintenance rule for the two
-  documents most likely to go stale. Fixed, plus the rule that D-018 governs
+  documents most likely to go stale. Fixed, plus the rule that PF-018 governs
   `docs/` because the repository is public.
 - **`roadmap-remaining.md`** — said "Verified" while two criticals were live. Now
   records both merge blockers, tracks H-v1 to H-v6, and adds owner input I8.

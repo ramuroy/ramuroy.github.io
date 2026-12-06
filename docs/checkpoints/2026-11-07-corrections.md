@@ -12,20 +12,20 @@ statement of current state. That document stays the record of the hardware relea
 2. **Found the résumé source.** `Resume.tex` on `main` in `profile-workspace` was
    still the June version. The source of the published PDF sat on the unmerged
    branch `cv/hardware-refresh-2026-09-08`, the open item in the last checkpoint.
-3. **Corrected the résumé, then the site** (D-024): Radiogeet title, Ampnics title
+3. **Corrected the résumé, then the site** (PF-024): Radiogeet title, Ampnics title
    and location, Japanese. Deployed on the owner's instruction (`23e0eea`).
 4. **Merged the résumé branches** into `main` in `profile-workspace`.
 5. **Corrected the GitHub profile README and the Anti-Collision README.**
-6. **Corrected the company name** (D-025) in the résumé, the site, `og.png`, both
+6. **Corrected the company name** (PF-025) in the résumé, the site, `og.png`, both
    READMEs and the Anti-Collision repo description. Deployed (`11e2e1a`).
-7. **Moved the LinkedIn copy** to the private `linkedin` repo (D-026).
+7. **Moved the LinkedIn copy** to the private `linkedin` repo (PF-026).
 
 ## 2. The company name
 
 Every surface said "Tata Steel BlueScope", which was never the name. The first
 fix proposed was Tata BlueScope Steel. A search before publishing showed that
 Tata Steel had since bought out BlueScope and that the company now trades as Tata
-Steel Colors. The change waited for the owner's choice. The reasoning is in D-025.
+Steel Colors. The change waited for the owner's choice. The reasoning is in PF-025.
 
 The name lived in four kinds of place, and a text search of one repository finds
 only the first:

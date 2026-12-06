@@ -3,7 +3,7 @@
 **Status:** approved by the owner 2026-09-07. Implements roadmap **T1.1** (measured
 outcomes as datasheet tables) and **T2.2** (visual evidence), and closes owner
 inputs **I1** (real metrics) and **I4** (imagery permission) for the hardware
-subset. Written before implementation per **D-017**.
+subset. Written before implementation per **PF-017**.
 
 ## 1. Why
 
@@ -62,7 +62,7 @@ cluster follows, and the two in-progress cards sit last:
   release, bring-up and rework).
 - Experience: one Elipse bullet for the board work.
 - SEO keywords and description gain the hardware terms.
-- Stats: `Projects` count follows the data automatically (D-009).
+- Stats: `Projects` count follows the data automatically (PF-009).
 
 ## 4. Evidence rules for this content
 
@@ -80,7 +80,7 @@ documents, and each is traceable:
 | pcbrouter parity: identical loader dump, 3.1 µm pad agreement, 71 s vs 14 m 15 s, 58 MB vs 605 MB | `BENCHMARK.md` Phase 3 |
 | pcbrouter Phase 4: 96–97 unconnected at 0.25 mm, byte-identical reruns | `BENCHMARK.md` Phase 4 |
 
-**D-016 still binds.** The résumé's current export (June 2026) describes none of
+**PF-016 still binds.** The résumé's current export (June 2026) describes none of
 this work. The site must not ship ahead of it, so this content lands on the
 hardening branch and **the CV refresh is a merge blocker for `main`** — recorded
 here so the constraint is not lost between sessions.
@@ -102,7 +102,7 @@ here so the constraint is not lost between sessions.
 §5 above put the switchboard and the `ember` personal OS out of scope, on the
 reasoning that three cards already carried the hardware argument. **The owner
 overruled that the same day:** "Add about Ember and Switchboard also. Even if
-not in front, somewhere." The original §5 is left as written — D-017 keeps
+not in front, somewhere." The original §5 is left as written — PF-017 keeps
 specs as historical documents — and this addendum records what changed.
 
 **Added:** *eOS Switchboard* and *Ember*. Eight flagship cards now, in the
@@ -172,7 +172,7 @@ capacity read as built capability, a debugging hypothesis read as a diagnosis.
 introduced by round one's own corrections. That is the durable lesson: a
 correction pass is a change like any other and needs the same verification.
 
-**§3.2 and §4 above are superseded and kept as history** (D-017 — a shipped spec
+**§3.2 and §4 above are superseded and kept as history** (PF-017 — a shipped spec
 is corrected by addendum, not rewritten). §3.2's FIG table predates the
 switchboard and Ember being added, so its labels and order are wrong; the live
 order is in H1a. Several §4 evidence rows describe claims the audit then
@@ -185,7 +185,7 @@ is the authority for all of it.
 source file but the **revision and board the figure describes**, and must record
 whether the source states it as measured, modelled, targeted or hypothesised.
 Three of the eighteen errors would have been impossible to write with that
-column present. D-021 codifies the audit itself; this is the spec-side half.
+column present. PF-021 codifies the audit itself; this is the spec-side half.
 
 The findings are listed in `docs/checkpoints/2026-09-07-hardware-pass.md` §3.
 
@@ -233,5 +233,5 @@ nothing in this pass does. The distinction the cards now hold to:
 
 **Why this matters more than it looks.** Thirty-odd verified numbers sit on
 these cards, and their value is that every one survives being checked. A single
-fabricated status claim would put all of them in doubt — which is D-016's
-reasoning applied to a different axis, and the reason D-021's audits exist.
+fabricated status claim would put all of them in doubt — which is PF-016's
+reasoning applied to a different axis, and the reason PF-021's audits exist.

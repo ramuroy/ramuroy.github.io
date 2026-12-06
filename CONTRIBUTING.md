@@ -26,17 +26,17 @@ if commits stay legible.
 ## Branch safety
 
 - **Never push or merge `main` without the owner's explicit instruction** —
-  pushes to `main` deploy the live site (see `docs/decisions.md` D-001).
+  pushes to `main` deploy the live site (see `docs/decisions.md` PF-001).
 - Work happens on a short-lived branch, fast-forwarded to `main` once verified.
   Pushing a branch is safe and deploys nothing.
-- No merge gates are open: **D-016** and **D-021** both cleared on 2026-09-08.
+- No merge gates are open: **PF-016** and **PF-021** both cleared on 2026-09-08.
   Both still bind content. When a claim changes, the résumé changes first.
 
 ## Process
 
 - Findings and improvements are documented before they are implemented
-  (`docs/decisions.md` D-014); implementation follows the owner's approval.
-- Preserve the progressive-enhancement contract (D-006): content must be
+  (`docs/decisions.md` PF-014); implementation follows the owner's approval.
+- Preserve the progressive-enhancement contract (PF-006): content must be
   visible and navigation usable without JavaScript; every animation respects
   `prefers-reduced-motion`.
 - Inline `<script>`s must be authored in `src/data/inline-scripts.ts` and
@@ -44,27 +44,27 @@ if commits stay legible.
   `scripts/check-build.mjs`).
 - Substantive feature work starts from a build spec committed under
   `docs/design-specs/`; implementation deviations are declared in commit
-  messages (D-017).
+  messages (PF-017).
 
 ## Content
 
-- Every claim on the site must be at or below the résumé's scope (D-016), and
+- Every claim on the site must be at or below the résumé's scope (PF-016), and
   every number must be traceable to a recorded source.
 - Copy names the work, not the tooling behind it, and never records AI assistance
-  (D-018). This is **not limited to project copy**: the repository is public, so it
+  (PF-018). This is **not limited to project copy**: the repository is public, so it
   binds `docs/`, `CHANGELOG.md` and commit messages exactly as it binds the site.
-- `params` say what a thing *is*; `metrics` say what was *measured* (D-019).
+- `params` say what a thing *is*; `metrics` say what was *measured* (PF-019).
   A card with no defensible numbers gets no metrics table rather than a padded one.
 - Positional labels — FIG numbers — are derived, never authored. Refer to a card
-  by slug through `figOf()`, which fails the build if the slug stops matching (D-020).
-- Anything may be left out; nothing untrue may be asserted (D-022). Status detail
+  by slug through `figOf()`, which fails the build if the slug stops matching (PF-020).
+- Anything may be left out; nothing untrue may be asserted (PF-022). Status detail
   — ordered, fabricated, qualified — is internal project management and may be
   omitted freely. A figure that depends on an unresolved question is removed, not
   stated flat.
 - The GitHub profile and LinkedIn copy derive from the site and the résumé, never
-  authored fresh, and a claim changes at the source first (D-023).
+  authored fresh, and a claim changes at the source first (PF-023).
 - Content making factual claims about real work is adversarially audited against
-  its sources before it merges (D-021): independent auditors per subject, findings
+  its sources before it merges (PF-021): independent auditors per subject, findings
   adjudicated by refuters, and a pass that recomputes every derived number. A
   finding whose refuters fail is retained and marked, never dropped, and a partial
   audit is recorded as partial.
